@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<title>Конвертер валют</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<style>
+		body { font-family: Arial, sans-serif; margin: 2rem; }
+		.container { max-width: 600px; margin: 0 auto; }
+		.row { margin: .5rem 0; }
+		input, select { padding: .4rem; }
+		button { padding: .5rem 1rem; }
+		.error { color: #b00020; }
+	</style>
+</head>
+<body>
+<div class="container">
+	<h2>Конвертер валют</h2>
+	<div class="error" th:if="${error != null}" th:text="${error}"></div>
+	<form action="/convert" method="post">
+		<div class="row">
+			<label>Сумма: <input type="number" name="amount" step="any" min="0" required></label>
+		</div>
+		<div class="row">
+			<label>Из валюты:
+				<select name="from">
+					<option th:each="c : ${currencies}" th:value="${c}" th:text="${c}"></option>
+				</select>
+			</label>
+		</div>
+		<div class="row">
+			<label>В валюту:
+				<select name="to">
+					<option th:each="c : ${currencies}" th:value="${c}" th:text="${c}"></option>
+				</select>
+			</label>
+		</div>
+		<button type="submit">Конвертировать</button>
+	</form>
+	<p><a href="/">На главную</a></p>
+</div>
+</body>
+</html> 

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<title>Результат</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<style>
+		body { font-family: Arial, sans-serif; margin: 2rem; }
+		.container { max-width: 600px; margin: 0 auto; }
+	</style>
+</head>
+<body>
+<div class="container">
+	<h2>Результат вычисления</h2>
+	<p>Ответ: <strong th:text="${result}"></strong></p>
+	<p>
+		<a href="/calculator">Новый расчет</a> |
+		<a href="/">На главную</a>
+	</p>
+</div>
+</body>
+</html> 
